@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de frutas | ICA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="catalogo_ica.css">
+  <link rel="stylesheet" href="ica-shared.css">
+  <script src="ica-store.js"></script>
+  <script>ICA.requireSession(["Dueño"]);</script>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div>
+      <div class="brand"><span class="logo">🍋</span><span>ICA</span></div>
+      <p class="side-label">ESPACIO DE TRABAJO</p>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a href="mercancia_ica.html#resumen"><span>📊</span> Resumen</a>
+        <a href="mercancia_ica.html#inventario"><span>📦</span> Inventario</a>
+        <a href="catalogo_ica.html" class="active" aria-current="page"><span>🗂️</span> Catálogo <em id="nav-count">0</em></a>
+        <a href="inventario_ica.html"><span>🛒</span> Registrar venta</a>
+        <a href="inventario_ica.html?vista=entrada"><span>➕</span> Recibir mercancía</a>
+      </nav>
+    </div>
+    <div class="side-user">
+      <div class="u-row">
+        <div class="u-av" id="u-av"></div>
+        <div><strong id="u-name"></strong><small id="u-role"></small></div>
+      </div>
+      <button type="button" class="logout" id="logout">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <span class="crumb">🏠 &nbsp;/&nbsp; Catálogo de frutas</span>
+      <span class="saved"><i></i> Todos los cambios guardados</span>
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <header class="page-head">
+          <div>
+            <h1>Tu catálogo, al día.</h1>
+            <p>Registra, personaliza y organiza tus frutas en un solo lugar.</p>
+          </div>
+          <button type="button" class="btn-outline" id="export">⬇ Exportar catálogo</button>
+        </header>
+
+        <section class="stats" aria-label="Resumen del catálogo">
+          <article><span class="s-ic">🍎</span><div><p>Frutas registradas</p><b id="st-count">0</b> <small>variedades</small></div></article>
+          <article><span class="s-ic">📦</span><div><p>Cantidad total</p><b id="st-qty">0</b> <small>cajas</small></div></article>
+          <article><span class="s-ic">🎨</span><div><p>Colores en tu catálogo</p><b id="st-colors">0</b> <small>colores únicos</small></div></article>
+        </section>
+
+        <section>
+          <div class="list-head">
+            <h2>Catálogo de frutas <span class="pill" id="count">0</span></h2>
+            <div class="view-toggle" role="group" aria-label="Vista">
+              <button type="button" id="v-grid" aria-pressed="true" aria-label="Vista de cuadrícula">▦</button>
+              <button type="button" id="v-list" aria-pressed="false" aria-label="Vista de lista">☰</button>
+            </div>
+          </div>
+
+          <div class="filters">
+            <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Buscar por nombre o número..."></label>
+            <select id="f-size" aria-label="Filtrar por tamaño">
+              <option value="">Todos los tamaños</option>
+              <option>Pequeño</option><option>Mediano</option><option>Grande</option>
+            </select>
+          </div>
+
+          <div class="grid" id="grid"></div>
+
+          <div class="list-foot">
+            <span id="shown"></span>
+            <label>Orden:
+              <select id="sort">
+                <option value="recent">más recientes</option>
+                <option value="name">nombre (A-Z)</option>
+                <option value="qty">menor cantidad</option>
+              </select>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="form-card" aria-labelledby="f-title">
+        <div class="f-head">
+          <h2 id="f-title"><span>⊕</span> Agregar otra fruta</h2>
+          <span class="draft">BORRADOR</span>
+        </div>
+        <p class="f-sub">Dale nombre, color y lugar en tu catálogo.</p>
+
+        <div class="preview" id="preview">
+          <span class="pv-emoji" id="pv-emoji">🧺</span>
+          <div><small>VISTA PREVIA</small><strong id="pv-name">Nombre de la fruta</strong><span id="pv-meta"></span></div>
+        </div>
+
+        <form id="fruit-form" novalidate>
+          <div class="field">
+            <label for="f-name">Nombre de la fruta</label>
+            <input id="f-name" type="text" maxlength="40" placeholder="Ej. Limón" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="f-num">Numeración <em>(opcional)</em></label>
+            <input id="f-num" type="number" min="1" step="1" placeholder="Automática">
+            <p class="help">Añade un número para identificarla fácilmente.</p>
+          </div>
+
+          <div class="field">
+            <label id="l-size">Tamaño</label>
+            <div class="seg" id="seg-size" role="group" aria-labelledby="l-size">
+              <button type="button" data-v="Pequeño" aria-pressed="false">Pequeño</button>
+              <button type="button" data-v="Mediano" aria-pressed="true">Mediano</button>
+              <button type="button" data-v="Grande" aria-pressed="false">Grande</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl-row"><label id="l-color">Color</label><span id="color-name"></span></div>
+            <div class="swatches" id="swatches" role="group" aria-labelledby="l-color"></div>
+            <input type="color" id="color-custom" value="#22d3ee" tabindex="-1" aria-hidden="true">
+          </div>
+
+          <div class="field">
+            <label for="f-qty">Cantidad inicial (cajas)</label>
+            <div class="stepper">
+              <button type="button" id="q-minus" aria-label="Disminuir">−</button>
+              <input id="f-qty" type="number" min="0" step="1" value="12">
+              <button type="button" id="q-plus" aria-label="Aumentar">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-cap">Capacidad de bodega (cajas)</label>
+            <input id="f-cap" type="number" min="1" step="1" value="100">
+          </div>
+
+          <div class="f-actions">
+            <button type="submit" class="btn-primary">+ Agregar fruta</button>
+            <button type="button" class="btn-link" id="clear">Limpiar formulario</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script src="catalogo_ica.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario | ICA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mercancia_ica.css" />
+  <link rel="stylesheet" href="ica-shared.css" />
+  <script src="ica-store.js"></script>
+  <script>ICA.requireSession();</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg>
+      </span>
+      ICA
+    </div>
+    <nav class="top-links" aria-label="Navegación principal">
+      <a href="mercancia_ica.html#resumen">Resumen</a>
+      <a href="mercancia_ica.html#inventario" aria-current="page">Inventario</a>
+      <a href="catalogo_ica.html" id="nav-catalogo" hidden>Catálogo</a>
+      <a href="inventario_ica.html">Ventas</a>
+      <a href="inventario_ica.html?vista=entrada">Recibir mercancía</a>
+    </nav>
+    <div class="sync" role="status">
+      <span class="sync-dot" aria-hidden="true"></span>
+      <span>Sincronización activa</span>
+      <span class="sync-sep" aria-hidden="true"></span>
+      <span class="updated" id="updated">Actualizado a las 21:22:29</span>
+    </div>
+    <div class="top-right">
+      <div class="top-user">
+        <span class="top-avatar" id="u-av" aria-hidden="true"></span>
+        <span><span id="u-name"></span><small id="u-role"></small></span>
+      </div>
+      <button class="icon-btn" id="refresh" aria-label="Actualizar datos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+      <button class="icon-btn" id="logout" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Control de existencias</p>
+        <h1>Inventario</h1>
+        <p>Stock disponible en bodega, actualizado en tiempo real.</p>
+      </div>
+      <button class="btn-export" id="export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        Exportar reporte
+      </button>
+    </section>
+
+    <section class="stats" id="resumen" aria-label="Resumen">
+      <article class="stat active">
+        <span class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V14M9 20v-8M14 20v-5M19 20V9M4 10l5-4 5 3 5-5"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow">Cajas disponibles</p>
+          <p class="stat-value" id="stat-total">0</p>
+          <p class="stat-note" id="stat-total-note"></p>
+        </div>
+      </article>
+      <article class="stat">
+        <span class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow">Atención requerida</p>
+          <p class="stat-value" id="stat-crit">00</p>
+          <p class="stat-note">productos con stock crítico</p>
+        </div>
+      </article>
+      <article class="stat">
+        <span class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow">Ocupación de bodega</p>
+          <p class="stat-value" id="stat-occ">0%</p>
+          <p class="stat-note">capacidad utilizada</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="inventario" aria-labelledby="detalle">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Existencias actuales</p>
+          <h2 id="detalle">Detalle de productos</h2>
+        </div>
+        <span class="count" id="count">0 PRODUCTOS</span>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Buscar</span>
+          <input id="search" type="search" placeholder="Buscar fruta, variedad o lote..." />
+        </label>
+        <div class="filters" role="group" aria-label="Filtrar por estado">
+          <button data-filter="Todos" aria-pressed="true">Todos</button>
+          <button data-filter="Disponible" aria-pressed="false">Disponible</button>
+          <button data-filter="Stock bajo" aria-pressed="false">Stock bajo</button>
+          <button data-filter="Agotado" aria-pressed="false">Agotado</button>
+        </div>
+        <button class="icon-btn plain" id="sort" aria-pressed="false" aria-label="Ordenar por menor existencia" title="Ordenar por menor existencia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#0d0d0d"/><circle cx="15" cy="12" r="2" fill="#0d0d0d"/><circle cx="8" cy="18" r="2" fill="#0d0d0d"/></svg>
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width:28%">PRODUCTO</th>
+              <th scope="col" style="width:34%">DISPONIBILIDAD</th>
+              <th scope="col" style="width:12%">LOTE</th>
+              <th scope="col">ESTADO</th>
+              <th scope="col"><span class="sr-only">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-foot">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Los datos se actualizan automáticamente cada 12 segundos
+        </span>
+        <span id="shown">Mostrando 7 de 7 productos</span>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ica-dialog" id="detail" aria-labelledby="d-title">
+    <h3 id="d-title"></h3>
+    <p class="sub" id="d-sub"></p>
+    <dl id="d-info"></dl>
+    <h4>Últimos movimientos</h4>
+    <div id="d-moves"></div>
+    <div class="actions">
+      <a class="primary" id="d-sell" href="#">Registrar venta</a>
+      <a id="d-recv" href="#">Recibir mercancía</a>
+      <button type="button" id="d-close">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script src="mercancia_ica.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICA - Mi espacio</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #000; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { background: #171717; width: 100%; max-width: 420px; padding: 30px; border-radius: 16px; color: #fff; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .logo { font-weight: bold; font-size: 14px; }
+  .logo span { color: #FFD400; }
+  .salir { background: transparent; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 20px; cursor: pointer; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  p { color: #aaa; font-size: 13px; margin-bottom: 20px; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; margin-bottom: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
+  .btn-amarillo { background: #FFD400; color: #000; }
+  .btn-gris { background: #2a2a2a; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="top">
+    <div class="logo">ICA</div>
+    <button class="salir" onclick="salir()">Salir</button>
+  </div>
+
+  <h1 id="saludo">Hola!</h1>
+  <p id="info">Cargando tus datos...</p>
+
+  <button class="btn btn-amarillo" onclick="location.href='catalogo_ica.html'">Catalogo</button>
+  <button class="btn btn-gris" onclick="location.href='inventario_ica.html'">Inventario</button>
+  <button class="btn btn-gris" onclick="location.href='mercancia_ica.html'">Mercancia</button>
+</div>
+
+<script>
+let u = null;
+const claves = ["ica_user", "ica_session", "user", "usuario", "icaUser"];
+for (const k of claves) {
+  const v = localStorage.getItem(k) || sessionStorage.getItem(k);
+  if (v) {
+    try { u = JSON.parse(v); }
+    catch(e) { u = { nombre: v }; }
+    break;
+  }
+}
+
+if (!u) {
+  const n = localStorage.getItem("nombre") || sessionStorage.getItem("nombre") || localStorage.getItem("name");
+  if (n) u = { nombre: n };
+}
+
+if (u) {
+  const nombre = u.nombre || u.name || u.Nombre || "";
+  const rol = u.rol || u.role || u.tipo || u.Tipo || "";
+  const correo = u.correo || u.email || u.correo_electronico || "";
+  if (nombre) document.getElementById("saludo").textContent = "Hola, " + nombre + "!";
+  document.getElementById("info").textContent = (rol + " - " + correo).trim() || "Sesion iniciada. Elige a donde quieres ir.";
+} else {
+  document.getElementById("info").textContent = "Sesion iniciada. Elige a donde quieres ir.";
+}
+
+function salir() {
+  localStorage.clear();
+  sessionStorage.clear();
+  location.href = "ica-login.html";
+}
+</script>
+
+</body>
+</html>

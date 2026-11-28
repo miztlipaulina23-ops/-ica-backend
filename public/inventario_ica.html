@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICA - Inventario Central de Abastos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="inventario_ica.css">
+  <link rel="stylesheet" href="ica-shared.css">
+  <script src="ica-store.js"></script>
+  <script>ICA.requireSession();</script>
+</head>
+<body>
+
+  <!-- ==================== VISTA 1: VENTAS Y STOCK ==================== -->
+  <div id="view-ventas" class="view-container active">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">📦</div>
+          <div class="brand-text">
+            <h1>ICA</h1>
+            <span>INVENTARIO</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">Operación</div>
+          <a href="mercancia_ica.html#resumen" class="nav-item">
+            <span>📊</span> Resumen
+          </a>
+          <a href="mercancia_ica.html#inventario" class="nav-item">
+            <span>📦</span> Inventario
+          </a>
+          <a href="catalogo_ica.html" class="nav-item" id="nav-catalogo" hidden>
+            <span>🗂️</span> Catálogo de frutas
+          </a>
+          <a href="#" class="nav-item active" id="nav-ventas-btn">
+            <span>🛒</span> Registrar venta
+          </a>
+          <a href="#" class="nav-item" id="nav-recibir-btn">
+            <span>➕</span> Recibir mercancía
+          </a>
+        </div>
+      </div>
+
+      <div class="user-profile">
+        <div class="user-card">
+          <div class="avatar" id="user-avatar">EV</div>
+          <div class="user-info">
+            <h4 id="user-name">Empleado ventas</h4>
+            <p id="user-role">Sesión activa</p>
+          </div>
+        </div>
+        <a href="mercancia_ica.html" class="admin-link" id="admin-link" hidden>➡️ Administrar sistema</a>
+        <button type="button" class="logout-btn" id="logout-btn">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="header-bar">
+        <div>
+          <div class="section-tag">— Operación diaria</div>
+          <h2 class="page-title">Ventas y stock</h2>
+          <p class="page-desc">Registra salidas de producto y mantén el inventario al día.</p>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-btn-recibir" id="header-recibir-btn">
+            + RECIBIR MERCANCÍA
+          </button>
+          <div class="stat-box">
+            <div class="stat-label">Ingresos de Hoy</div>
+            <div class="stat-value" id="ingresos-hoy">$0</div>
+          </div>
+          <div>
+            <div class="stat-label">Estado</div>
+            <div class="status-badge">Inventario activo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Tabla de Inventario -->
+        <div class="table-card">
+          <div class="table-header">
+            <div>
+              <div class="table-title">Inventario disponible</div>
+              <div class="table-subtitle">Existencias actualizadas después de cada venta</div>
+            </div>
+            <span class="count-badge" id="productos-count">0 PRODUCTOS</span>
+          </div>
+
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Empaque</th>
+                <th>Calibre</th>
+                <th style="text-align: right;">Disponible</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-stock"></tbody>
+          </table>
+        </div>
+
+        <!-- Formulario Salida -->
+        <div class="form-card">
+          <div class="form-header-yellow">
+            <span style="font-size:20px;">🛒</span>
+            <div>
+              <h3>Registrar Salida</h3>
+              <p>La resta de stock es automática</p>
+            </div>
+          </div>
+          <div class="form-body">
+            <form id="form-salida">
+              <div class="form-group">
+                <label>Producto</label>
+                <select class="form-control" id="select-producto" required>
+                </select>
+                <p class="hint" id="hint-venta">Selecciona un producto para ver su stock.</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Cajas</label>
+                  <input type="number" class="form-control" placeholder="0" id="input-cajas" min="1" step="1" required>
+                </div>
+                <div class="form-group">
+                  <label>Monto</label>
+                  <input type="number" class="form-control" placeholder="$ 0.00" id="input-monto" min="0" step="0.01" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-submit">
+                + CONFIRMAR Y DESCONTAR
+              </button>
+            </form>
+            <p class="form-note">Esta acción registra el ingreso y descuenta las cajas del inventario activo.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VISTA 2: RECEPCIÓN DE MERCANCÍA ==================== -->
+  <div id="view-recepcion" class="view-container">
+    <div class="recep-container">
+      <div class="top-nav-recep">
+        <div class="brand">
+          <div class="brand-icon">📦</div>
+          <div class="brand-text">
+            <h1>ICA</h1>
+            <span>CONTROL DE BODEGA</span>
+          </div>
+        </div>
+
+        <div class="recep-actions">
+          <a class="btn-back" href="catalogo_ica.html" id="link-catalogo" hidden>+ Nueva fruta</a>
+          <a class="btn-back" href="mercancia_ica.html" id="link-inventario">Ver inventario</a>
+          <button class="btn-back" id="btn-volver-ventas">
+            ‹ Volver a ventas
+          </button>
+        </div>
+      </div>
+
+      <div class="header-bar" style="margin-bottom: 24px;">
+        <div>
+          <div class="section-tag">— MÓDULO DE COMPRAS</div>
+          <h2 class="page-title">Recepción de Mercancía y Compras</h2>
+          <p class="page-desc">Registra cada cargamento y suma automáticamente las unidades al inventario.</p>
+        </div>
+
+        <div class="status-box-green">
+          <div class="icon">🏠</div>
+          <div>
+            <div class="label">ESTADO DE BODEGA</div>
+            <div class="val">Lista para recibir</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recep-grid">
+        <!-- Formulario Entrada -->
+        <div class="card-recep-form">
+          <div class="recep-form-header">
+            <div class="icon-box-yellow">🚚</div>
+            <div>
+              <h3 style="font-size: 14px; font-weight:800; color:#fff;">Nueva entrada de mercancía</h3>
+              <p style="font-size: 12px; color:#71717a;">Completa los datos del cargamento recibido</p>
+            </div>
+          </div>
+
+          <div class="form-body">
+            <form id="form-entrada">
+              <div class="form-group">
+                <label>Nombre del Proveedor</label>
+                <select class="form-control" id="select-proveedor" required></select>
+              </div>
+
+              <div class="form-group">
+                <label>Producto / Fruta</label>
+                <select class="form-control" id="select-producto-entrada" required>
+                </select>
+                <p class="hint" id="hint-entrada">Selecciona un producto para ver el espacio disponible.</p>
+              </div>
+
+              <div class="form-group">
+                <label>Tipo de Empaque y Calibre</label>
+                <div class="form-row">
+                  <input type="text" class="form-control" id="entrada-empaque" placeholder="EMPAQUE" value="--" readonly style="color:#52525b;">
+                  <input type="text" class="form-control" id="entrada-calibre" placeholder="CALIBRE" value="--" readonly style="color:#52525b;">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Cantidad Recibida</label>
+                  <input type="number" class="form-control" placeholder="50" id="input-cant-entrada" min="1" step="1" required>
+                </div>
+                <div class="form-group">
+                  <label>Costo Total</label>
+                  <input type="text" class="form-control" id="input-costo" inputmode="decimal" placeholder="$ 12,500">
+                </div>
+              </div>
+
+              <button type="submit" class="btn-submit">
+                + REGISTRAR ENTRADA Y SUMAR AL STOCK
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Historial de recepciones -->
+        <div class="history-card">
+          <div class="table-header">
+            <div>
+              <div class="table-title">Historial de recepciones</div>
+              <div class="table-subtitle">Últimas entradas registradas en bodega</div>
+            </div>
+            <span class="count-badge" id="entradas-count">0 ENTRADAS</span>
+          </div>
+
+          <div class="empty-state" id="empty-state-box">
+            <div class="empty-icon">🚚</div>
+            <h4>Aún no hay recepciones</h4>
+            <p>Registra el primer cargamento y aparecerá aquí con su proveedor, producto y estatus.</p>
+          </div>
+          <ul class="hist-list" id="historial-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="inventario_ica.js"></script>
+</body>
+</html>
