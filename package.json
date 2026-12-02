@@ -1,7 +1,7 @@
 {
-  "name": "ica-backend",
+  "name": "idca-backend",
   "version": "1.0.0",
-  "description": "Backend de ICA (Inventario Central de Abastos)",
+  "description": "Backend de IDCA (Inventario Central de Abastos)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

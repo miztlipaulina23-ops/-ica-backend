@@ -86,13 +86,13 @@ app.post("/api/login", wrap(async (req, res) => {
 let u = rows[0];
   if (u) {
     if (u.rol !== role) throw new HttpError(403, "Este correo ya está registrado con otro rol");
-    if (!u.password_hash) throw new HttpError(400, "Este usuario no tiene contraseña. Pide al dueño que lo vuelva a crear.");
-    const ok = await bcrypt.compare(password, u.password_hash);
+    if (!u.password) throw new HttpError(400, "Este usuario no tiene contraseña. Pide al dueño que lo vuelva a crear.");
+    const ok = await bcrypt.compare(password, u.password);
     if (!ok) throw new HttpError(401, "Contraseña incorrecta");
     if (u.nombre !== name) await pool.query("UPDATE usuarios SET nombre = ? WHERE id_usuario = ?", [name, u.id_usuario]);
   } else {
     const hash = await bcrypt.hash(password, 10);
-    const [r] = await pool.query("INSERT INTO usuarios (nombre, email, rol, password_hash) VALUES (?, ?, ?, ?)", [name, email, role, hash]);
+    const [r] = await pool.query("INSERT INTO usuarios (nombre, email, rol, password) VALUES (?, ?, ?, ?)", [name, email, role, hash]);
     u = { id_usuario: r.insertId };
   }
   req.session.user = { id: u.id_usuario, name, role, email };
@@ -136,6 +136,30 @@ app.get("/api/estado", auth(), wrap(async (req, res) => {
   });
 }));
 
+// ---------- Proveedores ----------
+app.get("/api/proveedores", auth(), wrap(async (req, res) => {
+  const [rows] = await pool.query("SELECT idProveedor AS id, nombre FROM proveedor WHERE activo = 1 ORDER BY nombre");
+  res.json(rows);
+}));
+
+app.post("/api/proveedores", auth(), wrap(async (req, res) => {
+  const { nombre } = req.body;
+  if(!nombre) return res.status(400).json({error:"Falta nombre"});
+  const [r] = await pool.query("INSERT INTO proveedor (nombre, activo) VALUES (?, 1)", [nombre]);
+  res.json({id: r.insertId, nombre});
+}));
+
+app.put("/api/proveedores/:id", auth(), wrap(async (req, res) => {
+  const { nombre } = req.body;
+  await pool.query("UPDATE proveedor SET nombre = ? WHERE idProveedor= ?", [nombre, req.params.id]);
+  res.json({ok:true});
+}));
+
+app.delete("/api/proveedores/:id", auth(), wrap(async (req, res) => {
+  await pool.query("UPDATE proveedor SET activo = 0 WHERE idProveedor = ?", [req.params.id]);
+  res.json({ok:true});
+}));
+
 /* ---------- Registrar venta ---------- */
 app.post("/api/ventas", auth(), wrap(async (req, res) => {
   const id = parseInt(req.body.productId, 10);
@@ -158,7 +182,43 @@ app.post("/api/ventas", auth(), wrap(async (req, res) => {
   });
   res.json({ ok: true, product: toProduct(p) });
 }));
+ /* ---------- CRUD Proveedores - solo nombre ---------- */
 
+app.get("/api/proveedores", auth(), wrap(async (req, res) => {
+  const rows = await tx(async (conn) => {
+    const [r] = await conn.query("SELECT idProveedor as id, nombre FROM proveedor WHERE activo = 1 ORDER BY nombre");
+    return r;
+  });
+  res.json(rows);
+}));
+
+app.post("/api/proveedores", auth(), wrap(async (req, res) => {
+  const nombre = String(req.body.nombre || "").trim();
+  if (!nombre) throw new HttpError(400, "Escribe el nombre del proveedor.");
+  const id = await tx(async (conn) => {
+    const [r] = await conn.query("INSERT INTO proveedor (nombre, activo) VALUES (?, 1)", [nombre]);
+    return r.insertId;
+  });
+  res.json({ ok: true, id });
+}));
+
+app.put("/api/proveedores/:id", auth(), wrap(async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const nombre = String(req.body.nombre || "").trim();
+  if (!nombre) throw new HttpError(400, "Escribe el nombre del proveedor.");
+  await tx(async (conn) => {
+    await conn.query("UPDATE proveedor SET nombre = ? WHERE idProveedor = ?", [nombre, id]);
+  });
+  res.json({ ok: true });
+}));
+
+app.delete("/api/proveedores/:id", auth(), wrap(async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  await tx(async (conn) => {
+    await conn.query("UPDATE proveedor SET activo = 0 WHERE idProveedor = ?", [id]);
+  });
+  res.json({ ok: true });
+}));
 /* ---------- Recibir mercancía ---------- */
 app.post("/api/entradas", auth(), wrap(async (req, res) => {
   const id = parseInt(req.body.productId, 10);
@@ -207,7 +267,7 @@ app.post("/api/frutas", auth(["Dueño"]), wrap(async (req, res) => {
   const qty = parseInt(b.qty, 10) || 0;
   const cap = parseInt(b.cap, 10);
   if (qty < 0) throw new HttpError(400, "La cantidad no puede ser negativa.");
-  if (!(cap >= 1)) throw new HttpError(400, "Indica la capacidad de bodega.");
+  if (!(cap >= 1)) throw new HttpError(400, "IndIDCA la capacidad de bodega.");
   if (qty > cap) throw new HttpError(400, "La cantidad inicial supera la capacidad de bodega.");
 
   const nuevo = await tx(async (conn) => {
@@ -247,7 +307,7 @@ app.delete("/api/frutas/:id", auth(["Dueño"]), wrap(async (req, res) => {
 
 /* ---------- Frontend estático + errores ---------- */
 app.use(express.static(path.join(__dirname, "public")));
-app.get("/", (req, res) => res.redirect("/ica-login.html"));
+app.get("/", (req, res) => res.redirect("/idca-login.html"));
 
 app.use((err, req, res, next) => {
   if (err instanceof HttpError) return res.status(err.status).json({ ok: false, error: err.message });
@@ -257,7 +317,7 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 3000;
 pool.query("SELECT 1")
-  .then(() => app.listen(PORT, () => console.log(`✅ ICA listo en http://localhost:${PORT}`)))
+  .then(() => app.listen(PORT, () => console.log(`✅ IDCA listo en http://localhost:${PORT}`)))
   .catch((err) => {
     console.error("❌ No pude conectar con MySQL:", err.message);
     console.error("   Revisa tu archivo .env (usuario, contraseña, nombre de la BD) y que MySQL esté encendido.");

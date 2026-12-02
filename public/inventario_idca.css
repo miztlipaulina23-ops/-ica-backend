@@ -583,3 +583,18 @@ body {
   color: #71717a;
   max-width: 280px;
 }
+.btn-edit{
+  background:#FFD700;
+  color:#111;
+  border:none;
+  padding:8px 16px;
+  border-radius:20px;
+  font-weight:700;
+  cursor:pointer;
+  font-size:13px;
+  margin-left:12px;
+  white-space:nowrap;
+}
+.btn-edit:hover{
+  background:#f5c400;
+}

@@ -1,4 +1,4 @@
-// ica-login.js - Login ICA (sin Términos / Aviso de privacidad)
+// idca-login.js - Login IDCA (sin Términos / Aviso de privacidad)
 
 const form = document.getElementById("loginForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -33,7 +33,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 function setLoading(on) {
   submitBtn.disabled = on;
-  submitLabel.textContent = on ? "Verificando…" : "Continuar";
+  submitLabel.textContent = on ? "VerifIDCAndo…" : "Continuar";
   submitBtn.classList.toggle("loading", on);
 }
 
@@ -98,7 +98,7 @@ form.addEventListener("submit", async (e) => {
     }
 
     const user = out.user;
-  localStorage.setItem("ica.session.v1", JSON.stringify(user));
+  localStorage.setItem("IDCA.session.v1", JSON.stringify(user));
     successEls.eyebrow.textContent = "Acceso concedido";
     successEls.title.textContent = `¡Hola, ${esc(user.name.split(" ")[0])}!`;
     successEls.lead.textContent = user.role === "Dueño"
@@ -118,7 +118,7 @@ form.addEventListener("submit", async (e) => {
 });
 
 enterBtn.addEventListener("click", () => {
-  window.location.href = "ica-main.html";
+  window.location.href = "idca-main.html";
 });
 
 backBtn.addEventListener("click", () => {

@@ -1,9 +1,9 @@
-/* ICA · Estado compartido. Ahora los datos viven en el servidor (MySQL).
+/* IDCA · Estado compartido. Ahora los datos viven en el servidor (MySQL).
    localStorage solo guarda una copia para pintar rápido y la sesión visual. */
 (function (global) {
-  const STATE_KEY = "ica.state.v1";
-  const SESSION_KEY = "ica.session.v1";
-  const PAGES = { login: "ica-login.html", ventas: "inventario_ica.html", mercancia: "mercancia_ica.html" };
+  const STATE_KEY = "IDCA.state.v1";
+  const SESSION_KEY = "IDCA.session.v1";
+  const PAGES = { login: "idca-login.html", ventas: "inventario_idca.html", mercancia: "mercancia_idca.html" };
 
   /* ---------- Llamadas al servidor ---------- */
   async function api(method, url, body) {
@@ -125,25 +125,30 @@
     if (r.ok) await refresh();
     return r;
   }
+  async function updateProduct(id, d) {
+  const r = await api("PUT", "/api/frutas/" + encodeURIComponent(id), d);
+  if (r.ok) await refresh();
+  return r;
+}
 
   /* ---------- Avisos ---------- */
   function toast(msg, type) {
-    let wrap = document.querySelector(".ica-toast-wrap");
+    let wrap = document.querySelector(".idca-toast-wrap");
     if (!wrap) {
       wrap = document.createElement("div");
-      wrap.className = "ica-toast-wrap";
+      wrap.className = "idca-toast-wrap";
       wrap.setAttribute("role", "status");
       document.body.appendChild(wrap);
     }
     const t = document.createElement("div");
-    t.className = "ica-toast" + (type === "error" ? " error" : "");
+    t.className = "idca-toast" + (type === "error" ? " error" : "");
     t.textContent = msg;
     wrap.appendChild(t);
     setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.remove(), 250); }, 3200);
   }
 
-  global.ICA = {
+  global.IDCA = {
     PAGES, load, save, getSession, setSession, homeFor, requireSession, login, logout, refresh,
-    fullName, status, isToday, esc, money, initials, fmtDate, summary, sell, receive, addProduct, removeProduct, toast,
+    fullName, status, isToday, esc, money, initials, fmtDate, summary, sell, receive, addProduct, removeProduct, updateProduct, toast, 
   };
 })(window);

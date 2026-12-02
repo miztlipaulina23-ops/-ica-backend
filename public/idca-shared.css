@@ -1,13 +1,13 @@
 [hidden] { display: none !important; }
-/* ICA · estilos compartidos */
-.ica-toast-wrap { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; }
-.ica-toast {
+/* IDCA · estilos compartidos */
+.idca-toast-wrap { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; }
+.idca-toast {
   background: #18181b; color: #fafafa; border: 1px solid #3a3a3a; border-left: 3px solid #facc15;
   padding: 12px 16px; border-radius: 10px; font: 500 13px/1.4 system-ui, sans-serif; max-width: 340px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: opacity .25s; animation: icaIn .25s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: opacity .25s; animation: IDCAIn .25s ease;
 }
-.ica-toast.error { border-left-color: #ff6b6b; }
-@keyframes icaIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.idca-toast.error { border-left-color: #ff6b6b; }
+@keyframes IDCAIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Ventas / recepción */
 .product-status.low { color: #facc15; }
@@ -41,26 +41,26 @@ a.btn-back { text-decoration: none; }
 .filters button { color: inherit; }
 .icon-btn.plain[aria-pressed="true"] { border-color: #e8c547; color: #e8c547; }
 
-dialog.ica-dialog {
+dialog.idca-dialog {
   margin: auto; width: calc(100% - 32px); max-width: 520px; background: #121212; color: #f5f5f5;
   border: 1px solid #2a2a2a; border-radius: 18px; padding: 26px;
 }
-dialog.ica-dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(3px); }
-.ica-dialog h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
-.ica-dialog .sub { color: #a3a3a3; font-size: 13px; margin: 4px 0 18px; }
-.ica-dialog dl { border: 1px solid #2a2a2a; border-radius: 10px; margin-bottom: 18px; }
-.ica-dialog dl div { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 13px; }
-.ica-dialog dl div + div { border-top: 1px solid #1c1c1c; }
-.ica-dialog dt { color: #a3a3a3; }
-.ica-dialog dd { font-weight: 700; }
-.ica-dialog h4 { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #a3a3a3; margin-bottom: 8px; }
-.ica-dialog ul { list-style: none; max-height: 160px; overflow: auto; margin-bottom: 18px; }
-.ica-dialog li { display: flex; justify-content: space-between; font-size: 12px; padding: 8px 0; border-bottom: 1px solid #1c1c1c; color: #d4d4d4; }
-.ica-dialog .none { color: #a3a3a3; font-size: 12px; margin-bottom: 18px; }
-.ica-dialog .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.ica-dialog .actions a, .ica-dialog .actions button {
+dialog.idca-dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(3px); }
+.idca-dialog h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.idca-dialog .sub { color: #a3a3a3; font-size: 13px; margin: 4px 0 18px; }
+.idca-dialog dl { border: 1px solid #2a2a2a; border-radius: 10px; margin-bottom: 18px; }
+.idca-dialog dl div { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 13px; }
+.idca-dialog dl div + div { border-top: 1px solid #1c1c1c; }
+.idca-dialog dt { color: #a3a3a3; }
+.idca-dialog dd { font-weight: 700; }
+.idca-dialog h4 { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #a3a3a3; margin-bottom: 8px; }
+.idca-dialog ul { list-style: none; max-height: 160px; overflow: auto; margin-bottom: 18px; }
+.idca-dialog li { display: flex; justify-content: space-between; font-size: 12px; padding: 8px 0; border-bottom: 1px solid #1c1c1c; color: #d4d4d4; }
+.idca-dialog .none { color: #a3a3a3; font-size: 12px; margin-bottom: 18px; }
+.idca-dialog .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.idca-dialog .actions a, .idca-dialog .actions button {
   flex: 1; text-align: center; text-decoration: none; padding: 11px 14px; border-radius: 8px;
   font-size: 13px; font-weight: 700; border: 1px solid #3a3a3a; color: #f5f5f5; background: none; cursor: pointer;
 }
-.ica-dialog .actions a.primary { background: #e8c547; border-color: #e8c547; color: #111; }
-.ica-dialog .actions a[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.idca-dialog .actions a.primary { background: #e8c547; border-color: #e8c547; color: #111; }
+.idca-dialog .actions a[aria-disabled="true"] { opacity: .4; pointer-events: none; }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ICA - Inventario Central de Abastos</title>
+  <title>IDCA - Inventario Central de Abastos</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="inventario_ica.css">
-  <link rel="stylesheet" href="ica-shared.css">
-  <script src="ica-store.js"></script>
-  <script>ICA.requireSession();</script>
+  <link rel="stylesheet" href="inventario_idca.css">
+  <link rel="stylesheet" href="idca-shared.css">
+  <script src="idca-store.js"></script>
+  <script>IDCA.requireSession();</script>
 </head>
 <body>
 
@@ -20,20 +20,20 @@
         <div class="brand">
           <div class="brand-icon">📦</div>
           <div class="brand-text">
-            <h1>ICA</h1>
+            <h1>IDCA</h1>
             <span>INVENTARIO</span>
           </div>
         </div>
 
         <div class="nav-section">
           <div class="nav-title">Operación</div>
-          <a href="mercancia_ica.html#resumen" class="nav-item">
+          <a href="mercancia_idca.html#resumen" class="nav-item">
             <span>📊</span> Resumen
           </a>
-          <a href="mercancia_ica.html#inventario" class="nav-item">
+          <a href="mercancia_idca.html#inventario" class="nav-item">
             <span>📦</span> Inventario
           </a>
-          <a href="catalogo_ica.html" class="nav-item" id="nav-catalogo" hidden>
+          <a href="catalogo_idca.html" class="nav-item" id="nav-catalogo" hidden>
             <span>🗂️</span> Catálogo de frutas
           </a>
           <a href="#" class="nav-item active" id="nav-ventas-btn">
@@ -53,7 +53,7 @@
             <p id="user-role">Sesión activa</p>
           </div>
         </div>
-        <a href="mercancia_ica.html" class="admin-link" id="admin-link" hidden>➡️ Administrar sistema</a>
+        <a href="mercancia_idca.html" class="admin-link" id="admin-link" hidden>➡️ Administrar sistema</a>
         <button type="button" class="logout-btn" id="logout-btn">Cerrar sesión</button>
       </div>
     </aside>
@@ -100,6 +100,7 @@
                 <th>Empaque</th>
                 <th>Calibre</th>
                 <th style="text-align: right;">Disponible</th>
+                <th>Modificar</th>
               </tr>
             </thead>
             <tbody id="tabla-stock"></tbody>
@@ -112,7 +113,7 @@
             <span style="font-size:20px;">🛒</span>
             <div>
               <h3>Registrar Salida</h3>
-              <p>La resta de stock es automática</p>
+              <p>La resta de stock es automátIDCA</p>
             </div>
           </div>
           <div class="form-body">
@@ -153,14 +154,14 @@
         <div class="brand">
           <div class="brand-icon">📦</div>
           <div class="brand-text">
-            <h1>ICA</h1>
+            <h1>IDCA</h1>
             <span>CONTROL DE BODEGA</span>
           </div>
         </div>
 
         <div class="recep-actions">
-          <a class="btn-back" href="catalogo_ica.html" id="link-catalogo" hidden>+ Nueva fruta</a>
-          <a class="btn-back" href="mercancia_ica.html" id="link-inventario">Ver inventario</a>
+          <a class="btn-back" href="catalogo_idca.html" id="link-catalogo" hidden>+ Nueva fruta</a>
+          <a class="btn-back" href="mercancia_idca.html" id="link-inventario">Ver inventario</a>
           <button class="btn-back" id="btn-volver-ventas">
             ‹ Volver a ventas
           </button>
@@ -171,7 +172,7 @@
         <div>
           <div class="section-tag">— MÓDULO DE COMPRAS</div>
           <h2 class="page-title">Recepción de Mercancía y Compras</h2>
-          <p class="page-desc">Registra cada cargamento y suma automáticamente las unidades al inventario.</p>
+          <p class="page-desc">Registra cada cargamento y suma automátIDCAmente las unidades al inventario.</p>
         </div>
 
         <div class="status-box-green">
@@ -198,13 +199,14 @@
             <form id="form-entrada">
               <div class="form-group">
                 <label>Nombre del Proveedor</label>
-                <select class="form-control" id="select-proveedor" required></select>
+                <input list="lista-proveedores" class="form-control" id="select-proveedor" placeholder="Escribe o elige proveedor" required>
+<datalist id="lista-proveedores"></datalist>
               </div>
 
               <div class="form-group">
                 <label>Producto / Fruta</label>
-                <select class="form-control" id="select-producto-entrada" required>
-                </select>
+                <input list="lista-productos" class="form-control" id="select-producto-entrada" placeholder="Escribe o elige producto" required>
+<datalist id="lista-productos"></datalist>
                 <p class="hint" id="hint-entrada">Selecciona un producto para ver el espacio disponible.</p>
               </div>
 
@@ -255,6 +257,17 @@
     </div>
   </div>
 
-  <script src="inventario_ica.js"></script>
-</body>
+  <script src="inventario_idca.js"></script>
+  <div id="modal-editar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:999;">
+  <div style="background:#1e1e1e; color:white; padding:22px; border-radius:16px; width:320px;">
+    <h3 style="margin:0 0 15px;">Modificar <span id="edit-nombre"></span></h3>
+    <label>Cajas actuales:</label>
+    <input id="edit-cajas" type="number" style="width:100%; padding:10px; border-radius:8px; margin:5px 0 12px; border:none;">
+    <label>Precio por caja:</label>
+    <input id="edit-precio" type="number" style="width:100%; padding:10px; border-radius:8px; margin:5px 0 15px; border:none;">
+    <button onclick="guardarEditar()" style="background:#FFD700; border:none; padding:11px; width:100%; border-radius:10px; font-weight:bold; cursor:pointer;">Guardar cambios</button>
+    <button onclick="cerrarEditar()" style="background:none; color:#ccc; border:none; margin-top:10px; width:100%; cursor:pointer;">Cancelar</button>
+  </div>
+</div>
+</body> 
 </html>

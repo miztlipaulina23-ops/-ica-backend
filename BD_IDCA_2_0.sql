@@ -1,16 +1,16 @@
 -- ============================================================
--- ICA · Base de datos v2.0 (adaptada a las páginas web)
--- OJO: este script BORRA y recrea la base "ica_db".
+-- idca· Base de datos v2.0 (adaptada a las páginas web)
+-- OJO: este script BORRA y recrea la base "idca_db".
 -- ============================================================
-DROP DATABASE IF EXISTS ica_db;
-CREATE DATABASE ica_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE ica_db;
+DROP DATABASE IF EXISTS idca_db;
+CREATE DATABASE idca_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE idca_db;
 
 -- Contador de lotes (L-2418, L-2419...)
 CREATE TABLE config (
   clave VARCHAR(50) NOT NULL,
   valor INT NOT NULL,
-  PRIMARY KEY (clave)
+  PRIMARY KEY (clave) 
 ) ENGINE=InnoDB;
 INSERT INTO config VALUES ('lot_seq', 2417);
 
