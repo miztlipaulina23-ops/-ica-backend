@@ -92,7 +92,7 @@ let u = rows[0];
     if (u.nombre !== name) await pool.query("UPDATE usuarios SET nombre = ? WHERE id_usuario = ?", [name, u.id_usuario]);
   } else {
     const hash = await bcrypt.hash(password, 10);
-   const [r] = await pool.query("INSERT INTO usuarios (nombre, `email`, rol, password_hash) VALUES (?, ?, ?, ?)", [name, email, role, hash]);
+   const [r] = await pool.query("INSERT INTO usuarios (nombre, email, rol, password_hash) VALUES (?, ?, ?, ?)", [name, email, role, hash]);
     u = { id_usuario: r.insertId };
   }
   req.session.user = { id: u.id_usuario, name, role, email };
