@@ -87,7 +87,7 @@ let u = rows[0];
   if (u) {
     if (u.rol !== role) throw new HttpError(403, "Este correo ya está registrado con otro rol");
     if (!u.password_hash) throw new HttpError(400, "Este usuario no tiene contraseña. Pide al dueño que lo vuelva a crear.");
-    const ok = await bcrypt.compare(password, u.password_hash));
+    const ok = await bcrypt.compare(password, u.password_hash);
     if (!ok) throw new HttpError(401, "Contraseña incorrecta");
     if (u.nombre !== name) await pool.query("UPDATE usuarios SET nombre = ? WHERE id_usuario = ?", [name, u.id_usuario]);
   } else {
