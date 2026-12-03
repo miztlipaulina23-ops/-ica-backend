@@ -307,7 +307,7 @@ app.delete("/api/frutas/:id", auth(["Dueño"]), wrap(async (req, res) => {
 
 /* ---------- Frontend estático + errores ---------- */
 app.use(express.static(path.join(__dirname, "public")));
-app.get("/", (req, res) => res.redirect("/idca-login.html"));
+app.get("/", (req, res) => res.redirect("/idca-inicio.html"));
 
 app.use((err, req, res, next) => {
   if (err instanceof HttpError) return res.status(err.status).json({ ok: false, error: err.message });
