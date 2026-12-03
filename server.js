@@ -86,13 +86,13 @@ app.post("/api/login", wrap(async (req, res) => {
 let u = rows[0];
   if (u) {
     if (u.rol !== role) throw new HttpError(403, "Este correo ya está registrado con otro rol");
-    if (!u.password) throw new HttpError(400, "Este usuario no tiene contraseña. Pide al dueño que lo vuelva a crear.");
-    const ok = await bcrypt.compare(password, u.password);
+    if (!u.password_hash) throw new HttpError(400, "Este usuario no tiene contraseña. Pide al dueño que lo vuelva a crear.");
+    const ok = await bcrypt.compare(password, u.password_hash);
     if (!ok) throw new HttpError(401, "Contraseña incorrecta");
     if (u.nombre !== name) await pool.query("UPDATE usuarios SET nombre = ? WHERE id_usuario = ?", [name, u.id_usuario]);
   } else {
     const hash = await bcrypt.hash(password, 10);
-    const [r] = await pool.query("INSERT INTO usuarios (nombre, email, rol, password) VALUES (?, ?, ?, ?)", [name, email, role, hash]);
+   const [r] = await pool.query("INSERT INTO usuarios (nombre, email, rol, password_hash) VALUES (?, ?, ?, ?)", [name, email, role, hash]);
     u = { id_usuario: r.insertId };
   }
   req.session.user = { id: u.id_usuario, name, role, email };
