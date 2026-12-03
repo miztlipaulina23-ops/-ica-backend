@@ -1,0 +1,50 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #000;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+.inicio-container {
+  text-align: center;
+  animation: aparecer 1s ease;
+}
+
+.logo {
+  width: 140px;
+  height: 140px;
+  background: #FFD400;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  font-weight: 900;
+  color: #000;
+  transform: rotate(-8deg);
+  margin: 0 auto;
+}
+
+h1 {
+  color: #fff;
+  font-size: 70px;
+  letter-spacing: 15px;
+  margin-top: 20px;
+  margin-left: 15px;
+}
+
+p {
+  color: #FFD400;
+  letter-spacing: 6px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
